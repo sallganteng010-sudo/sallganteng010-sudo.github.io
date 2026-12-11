@@ -1,0 +1,35 @@
+.fl{z-index:-2}
+#px{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.rv{opacity:0;transform:translateY(24px) scale(.97);filter:blur(6px);transition:opacity .7s,transform .7s cubic-bezier(.2,.8,.2,1),filter .7s!important}
+.rv.in{opacity:1;transform:none;filter:none}
+.hero h1{background:linear-gradient(90deg,var(--c),var(--k),var(--v),var(--c))!important;background-size:300% auto!important;-webkit-background-clip:text!important;animation:hf 5s linear infinite;filter:drop-shadow(0 0 12px rgba(79,227,240,.45))}
+@keyframes hf{to{background-position:300% center}}
+.sh{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(110deg,transparent 40%,rgba(255,255,255,.1) 50%,transparent 60%);background-size:250% 100%;animation:sh 3.8s linear infinite}
+@keyframes sh{from{background-position:150% 0}to{background-position:-100% 0}}
+.c::before,.c::after{animation:br 2.2s ease-in-out infinite}
+@keyframes br{50%{border-color:var(--k);filter:drop-shadow(0 0 6px var(--k))}}
+.c:hover{box-shadow:0 0 22px rgba(79,227,240,.25)}
+.btn,#go{position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-20deg);animation:bs 2.8s infinite}
+@keyframes bs{0%,60%{left:-60%}100%{left:130%}}
+.rp{position:absolute;border-radius:50%;background:rgba(255,255,255,.45);transform:scale(0);animation:rp .6s ease-out forwards;pointer-events:none}
+@keyframes rp{to{transform:scale(4);opacity:0}}
+.hd h2{position:relative}
+.hd h2::after{content:"";position:absolute;left:0;bottom:-5px;height:2px;width:100%;background:linear-gradient(90deg,var(--c),var(--k),transparent);transform-origin:left;animation:ul 3s ease-in-out infinite}
+@keyframes ul{0%,100%{transform:scaleX(.15)}50%{transform:scaleX(1)}}
+.hd small{animation:pl 1.8s infinite}
+.chips span,.sv span{animation:fy 3s ease-in-out infinite}
+.chips span:nth-child(2n),.sv span:nth-child(2n){animation-delay:-1.5s}
+@keyframes fy{50%{transform:translateY(-3px);box-shadow:0 0 10px rgba(139,92,246,.6)}}
+.logo::before{animation:sp 3s linear infinite}
+.sc{animation:hv 4s ease-in-out infinite}
+@keyframes hv{50%{transform:translateY(-10px)}}
+nav::after{content:"";position:absolute;bottom:-1px;left:-30%;width:30%;height:1px;background:linear-gradient(90deg,transparent,var(--c),transparent);animation:sn 3s linear infinite}
+@keyframes sn{to{left:100%}}
+.sos a{transition:transform .2s,border-color .2s}
+.sos a:hover,.sos a:active{transform:translateY(-4px)}
+.sos a span{animation:fy 2.6s ease-in-out infinite}
+.sos a:nth-child(2n) span{animation-delay:-1.3s}
+.spk{position:fixed;width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 8px currentColor;pointer-events:none;z-index:98;animation:bx .7s ease-out forwards}
+@keyframes bx{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;filter:none}#px{display:none}}

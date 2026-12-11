@@ -12,49 +12,46 @@ html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--text);font-family:Rajdhani,system-ui,sans-serif;font-size:18px;overflow-x:hidden}
 h1,h2,h3,.logo,.btn{font-family:Orbitron,system-ui,sans-serif}
 .floor{position:fixed;inset:auto 0 0 0;height:60vh;perspective:400px;z-index:-1;pointer-events:none}
-.floor::before{content:"";position:absolute;inset:-50% -50% 0;background:
- linear-gradient(var(--violet) 1px,transparent 1px) 0 0/50px 50px,
- linear-gradient(90deg,var(--violet) 1px,transparent 1px) 0 0/50px 50px;
- transform:rotateX(70deg);opacity:.35;animation:jalan 3s linear infinite;
- mask-image:linear-gradient(to top,#000,transparent)}
+.floor::before{content:"";position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--violet) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,var(--violet) 1px,transparent 1px) 0 0/50px 50px;transform:rotateX(70deg);opacity:.3;animation:jalan 3s linear infinite;mask-image:linear-gradient(to top,#000,transparent)}
 @keyframes jalan{to{background-position:0 50px,0 0}}
-nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(7,11,31,.6);backdrop-filter:blur(12px);border-bottom:1px solid rgba(79,227,240,.2);z-index:10}
+nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(7,11,31,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(79,227,240,.2);z-index:10}
 .logo{font-weight:800;font-size:clamp(15px,4vw,22px);color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
-.links{display:flex;gap:28px;list-style:none}
-.links a{color:var(--text);text-decoration:none;font-weight:600;transition:color .2s}
-.links a:hover,.links a:focus-visible{color:var(--cyan)}
+.links{display:flex;gap:26px;list-style:none}
+.links a{color:var(--text);text-decoration:none;font-weight:600}
+.links a:hover{color:var(--cyan)}
 .burger{display:none;background:none;border:1px solid var(--cyan);color:var(--cyan);width:42px;height:42px;border-radius:10px;font-size:20px}
 .hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:110px 8vw 40px}
 .hero h1{font-size:clamp(34px,6vw,68px);line-height:1.05;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;color:transparent}
 .hero p{color:var(--dim);margin:18px 0 28px;max-width:44ch;font-size:20px}
-.btn{display:inline-block;padding:14px 28px;border-radius:12px;font-size:14px;font-weight:800;text-decoration:none;color:var(--bg);background:var(--cyan);box-shadow:0 6px 0 #1a8a95,0 0 24px rgba(79,227,240,.5);transition:transform .1s,box-shadow .1s;margin-right:12px;border:none;cursor:pointer}
-.btn:active{transform:translateY(6px);box-shadow:0 0 0 #1a8a95,0 0 12px rgba(79,227,240,.5)}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;color:var(--bg);background:var(--cyan);box-shadow:0 6px 0 #1a8a95,0 0 24px rgba(79,227,240,.5);transition:transform .1s,box-shadow .1s;margin:0 10px 12px 0}
+.btn:active{transform:translateY(6px);box-shadow:0 0 0 #1a8a95}
 .btn.alt{background:transparent;color:var(--pink);border:2px solid var(--pink);box-shadow:0 0 18px rgba(255,79,216,.35)}
 .scene{width:200px;height:200px;margin:auto;perspective:800px}
 .cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:putar 12s linear infinite}
 .cube div{position:absolute;inset:0;border:2px solid var(--cyan);background:rgba(139,92,246,.15);box-shadow:inset 0 0 40px rgba(79,227,240,.4);display:grid;place-items:center;font-family:Orbitron;color:var(--cyan)}
-.f1{transform:translateZ(100px)}.f2{transform:rotateY(180deg) translateZ(100px)}
-.f3{transform:rotateY(90deg) translateZ(100px)}.f4{transform:rotateY(-90deg) translateZ(100px)}
-.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
+.f1{transform:translateZ(100px)}.f2{transform:rotateY(180deg) translateZ(100px)}.f3{transform:rotateY(90deg) translateZ(100px)}.f4{transform:rotateY(-90deg) translateZ(100px)}.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
 @keyframes putar{to{transform:rotateX(360deg) rotateY(360deg)}}
 section{padding:80px 8vw}
-section h2{font-size:clamp(24px,4vw,36px);margin-bottom:32px;color:var(--cyan)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:24px;perspective:1000px}
-.card{padding:28px;border-radius:18px;background:linear-gradient(145deg,rgba(139,92,246,.18),rgba(79,227,240,.06));border:1px solid rgba(79,227,240,.25);transition:transform .15s ease-out;transform-style:preserve-3d}
-.card h3{font-size:17px;margin-bottom:10px;transform:translateZ(30px);color:var(--pink)}
+section h2{font-size:clamp(24px,4vw,36px);margin-bottom:10px;color:var(--cyan)}
+.sub{color:var(--dim);margin-bottom:30px;max-width:60ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;perspective:1000px}
+.card{padding:26px;border-radius:18px;background:linear-gradient(145deg,rgba(139,92,246,.18),rgba(79,227,240,.06));border:1px solid rgba(79,227,240,.25);transition:transform .15s ease-out;transform-style:preserve-3d}
+.card h3{font-size:16px;margin-bottom:10px;color:var(--pink);transform:translateZ(30px)}
 .card p{color:var(--dim);transform:translateZ(20px)}
-form{display:grid;gap:14px;max-width:480px}
-input,textarea{background:rgba(255,255,255,.04);border:1px solid rgba(79,227,240,.3);border-radius:10px;padding:14px;color:var(--text);font:inherit}
-input:focus,textarea:focus{outline:2px solid var(--cyan)}
-#pesan{color:var(--cyan)}
+.ico{font-size:30px;margin-bottom:12px}
+.big{text-align:center;padding:44px 26px}
+.big p{max-width:50ch;margin:0 auto 24px}
+.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
+.sos a{display:flex;align-items:center;gap:10px;padding:18px;border-radius:14px;text-decoration:none;color:var(--text);font-weight:600;border:1px solid rgba(79,227,240,.3);background:rgba(255,255,255,.03)}
+.sos a:hover{border-color:var(--pink);color:var(--pink)}
 footer{text-align:center;padding:30px;color:var(--dim);border-top:1px solid rgba(79,227,240,.15)}
 @media(max-width:760px){
- .burger{display:block}
- .links{position:fixed;top:74px;right:0;flex-direction:column;background:rgba(7,11,31,.95);padding:24px;border-left:1px solid var(--cyan);height:calc(100vh - 74px);width:220px;transform:translateX(100%);transition:transform .3s}
- .links.buka{transform:none}
- .hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}
- .scene{width:150px;height:150px}
- .f1{transform:translateZ(75px)}.f2{transform:rotateY(180deg) translateZ(75px)}.f3{transform:rotateY(90deg) translateZ(75px)}.f4{transform:rotateY(-90deg) translateZ(75px)}.f5{transform:rotateX(90deg) translateZ(75px)}.f6{transform:rotateX(-90deg) translateZ(75px)}
+.burger{display:block}
+.links{position:fixed;top:74px;right:0;flex-direction:column;background:rgba(7,11,31,.96);padding:24px;border-left:1px solid var(--cyan);height:calc(100vh - 74px);width:220px;transform:translateX(100%);transition:transform .3s}
+.links.buka{transform:none}
+.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}
+.scene{width:150px;height:150px}
+.f1{transform:translateZ(75px)}.f2{transform:rotateY(180deg) translateZ(75px)}.f3{transform:rotateY(90deg) translateZ(75px)}.f4{transform:rotateY(-90deg) translateZ(75px)}.f5{transform:rotateX(90deg) translateZ(75px)}.f6{transform:rotateX(-90deg) translateZ(75px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -62,64 +59,82 @@ footer{text-align:center;padding:30px;color:var(--dim);border-top:1px solid rgba
 <body>
 <div class="floor"></div>
 <nav>
- <div class="logo">SallxinfStudio</div>
- <button class="burger" id="burger" aria-label="Buka menu">☰</button>
- <ul class="links" id="menu">
-  <li><a href="#home">Home</a></li>
-  <li><a href="#fitur">Fitur</a></li>
-  <li><a href="#tentang">Tentang</a></li>
-  <li><a href="#kontak">Kontak</a></li>
- </ul>
+<div class="logo">SallxinfStudio</div>
+<button class="burger" id="burger" aria-label="Buka menu">☰</button>
+<ul class="links" id="menu">
+<li><a href="#home">Home</a></li>
+<li><a href="#proyek">Proyek</a></li>
+<li><a href="#jasa">Jasa</a></li>
+<li><a href="#komunitas">Komunitas</a></li>
+<li><a href="#kontak">Kontak</a></li>
+</ul>
 </nav>
 <header class="hero" id="home">
- <div>
-  <h1>SallxinfStudio</h1>
-  <p>Selamat datang di studio digitalku. Website pribadi buatanku sendiri, dibangun langsung dari Termux di HP.</p>
-  <a href="#fitur" class="btn">Jelajahi</a>
-  <a href="#kontak" class="btn alt">Hubungi aku</a>
- </div>
- <div class="scene"><div class="cube">
-  <div class="f1">SALL</div><div class="f2">3D</div><div class="f3">WEB</div>
-  <div class="f4">UI</div><div class="f5">⚡</div><div class="f6">✦</div>
- </div></div>
+<div>
+<h1>SallxinfStudio</h1>
+<p>Developer Roblox dan web. Aku bikin sistem map, panel GUI, efek donasi, sampai website seperti ini, semuanya dari HP.</p>
+<a href="#proyek" class="btn">Lihat proyek</a>
+<a href="#jasa" class="btn alt">Pesan jasa</a>
+</div>
+<div class="scene"><div class="cube">
+<div class="f1">SALL</div><div class="f2">LUA</div><div class="f3">WEB</div>
+<div class="f4">UI</div><div class="f5">⚡</div><div class="f6">✦</div>
+</div></div>
 </header>
-<section id="fitur">
- <h2>Fitur</h2>
- <div class="grid">
-  <div class="card"><h3>Desain 3D</h3><p>Kartu ini miring mengikuti jari atau kursormu.</p></div>
-  <div class="card"><h3>Ringan</h3><p>Satu file HTML, tanpa framework, cepat dibuka di HP.</p></div>
-  <div class="card"><h3>Responsif</h3><p>Menu otomatis jadi tombol ☰ di layar kecil.</p></div>
- </div>
+<section id="proyek">
+<h2>Proyek Roblox</h2>
+<p class="sub">Sistem yang aku bangun untuk map summit SALL.</p>
+<div class="grid">
+<div class="card"><div class="ico">🏁</div><h3>Sistem Balap</h3><p>Gate start, checkpoint, dan efek intro balapan antar pemain.</p></div>
+<div class="card"><div class="ico">🛡️</div><h3>Panel Admin</h3><p>Perintah chat, moderasi pemain, dan restart server dengan hitung mundur.</p></div>
+<div class="card"><div class="ico">🐉</div><h3>Efek Donasi</h3><p>Animasi naga emas dan popup pengumuman saat ada yang donasi.</p></div>
+<div class="card"><div class="ico">🎮</div><h3>Panel Pemain</h3><p>Emote, sticker, title, ganti avatar, preset langit, dan shift lock mobile.</p></div>
+<div class="card"><div class="ico">🏆</div><h3>Leaderboard</h3><p>Papan top pemain dengan avatar 3D dan status tiap pemain.</p></div>
+</div>
 </section>
-<section id="tentang">
- <h2>Tentang</h2>
- <div class="card"><p>Ganti teks ini dengan cerita tentang dirimu atau proyekmu.</p></div>
+<section id="jasa">
+<h2>Jasa</h2>
+<p class="sub">Butuh sistem untuk map atau website sendiri? Chat aku untuk harga.</p>
+<div class="grid">
+<div class="card"><div class="ico">🧩</div><h3>Skrip GUI Roblox</h3><p>Panel, tombol, menu, dan animasi UI yang rapi di HP dan PC.</p></div>
+<div class="card"><div class="ico">⚙️</div><h3>Sistem Map</h3><p>Checkpoint, leaderboard, data pemain, admin, dan efek donasi.</p></div>
+<div class="card"><div class="ico">🌐</div><h3>Website</h3><p>Website pribadi atau komunitas dengan desain futuristik seperti ini.</p></div>
+</div>
+<p style="margin-top:28px"><a class="btn" href="https://wa.me/6281362616343">Chat via WhatsApp</a> <a class="btn alt" href="https://sociabuzz.com/sall_store">Belanja di Sociabuzz</a></p>
+</section>
+<section id="komunitas">
+<div class="card big">
+<div class="ico">💬</div>
+<h2>Gabung komunitas</h2>
+<p>Ngobrol, main bareng, dapat info update map, dan event terbaru di Discord.</p>
+<a class="btn alt" href="https://discord.gg/wQuHw93hDw">Gabung Discord</a>
+</div>
 </section>
 <section id="kontak">
- <h2>Kontak</h2>
- <form id="form">
-  <input placeholder="Nama" required>
-  <input type="email" placeholder="Email" required>
-  <textarea rows="4" placeholder="Pesan" required></textarea>
-  <button class="btn" type="submit">Kirim pesan</button>
-  <p id="pesan" aria-live="polite"></p>
- </form>
+<h2>Kontak</h2>
+<p class="sub">Temukan aku di sini.</p>
+<div class="sos">
+<a href="https://wa.me/6281362616343">📱 WhatsApp</a>
+<a href="https://discord.gg/wQuHw93hDw">💬 Discord</a>
+<a href="https://www.tiktok.com/@hy_kamu541">🎵 TikTok</a>
+<a href="https://www.youtube.com/@ytsalman0327">▶️ YouTube</a>
+<a href="https://www.roblox.com/id/users/8656609076/profile">🎮 Roblox</a>
+<a href="https://sociabuzz.com/sall_store">🛒 Sociabuzz</a>
+</div>
 </section>
-<footer>© 2026 SallxinfStudio — dibuat di Termux</footer>
+<footer>© 2026 SallxinfStudio</footer>
 <script>
 const menu=document.getElementById('menu');
 document.getElementById('burger').onclick=()=>menu.classList.toggle('buka');
 menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('buka'));
 document.querySelectorAll('.card').forEach(c=>{
- const gerak=(x,y)=>{const r=c.getBoundingClientRect();
-  const rx=((y-r.top)/r.height-.5)*-20, ry=((x-r.left)/r.width-.5)*20;
-  c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(1.03)`};
- c.addEventListener('mousemove',e=>gerak(e.clientX,e.clientY));
- c.addEventListener('touchmove',e=>gerak(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
- ['mouseleave','touchend'].forEach(ev=>c.addEventListener(ev,()=>c.style.transform=''));
+const gerak=(x,y)=>{const r=c.getBoundingClientRect();
+const rx=((y-r.top)/r.height-.5)*-16,ry=((x-r.left)/r.width-.5)*16;
+c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`};
+c.addEventListener('mousemove',e=>gerak(e.clientX,e.clientY));
+c.addEventListener('touchmove',e=>gerak(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+['mouseleave','touchend'].forEach(ev=>c.addEventListener(ev,()=>c.style.transform=''));
 });
-document.getElementById('form').onsubmit=e=>{e.preventDefault();
- document.getElementById('pesan').textContent='Pesan terkirim. Terima kasih!';e.target.reset()};
 </script>
 </body>
 </html>

@@ -4,66 +4,104 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SallxinfStudio</title>
-<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070B1F;--cyan:#4FE3F0;--pink:#FF4FD8;--violet:#8B5CF6;--text:#E6ECFF;--dim:#8C96C8}
+:root{--bg:#060A1C;--p:#0C1330;--c:#4FE3F0;--k:#FF4FD8;--v:#8B5CF6;--t:#E6ECFF;--d:#8892C4;--l:rgba(79,227,240,.22)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:Rajdhani,system-ui,sans-serif;font-size:18px;overflow-x:hidden}
-h1,h2,h3,.logo,.btn{font-family:Orbitron,system-ui,sans-serif}
-.floor{position:fixed;inset:auto 0 0 0;height:60vh;perspective:400px;z-index:-1;pointer-events:none}
-.floor::before{content:"";position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--violet) 1px,transparent 1px) 0 0/50px 50px,linear-gradient(90deg,var(--violet) 1px,transparent 1px) 0 0/50px 50px;transform:rotateX(70deg);opacity:.3;animation:jalan 3s linear infinite;mask-image:linear-gradient(to top,#000,transparent)}
-@keyframes jalan{to{background-position:0 50px,0 0}}
-nav{position:fixed;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;background:rgba(7,11,31,.7);backdrop-filter:blur(12px);border-bottom:1px solid rgba(79,227,240,.2);z-index:10}
-.logo{font-weight:800;font-size:clamp(15px,4vw,22px);color:var(--cyan);text-shadow:0 0 12px var(--cyan)}
-.links{display:flex;gap:26px;list-style:none}
-.links a{color:var(--text);text-decoration:none;font-weight:600}
-.links a:hover{color:var(--cyan)}
-.burger{display:none;background:none;border:1px solid var(--cyan);color:var(--cyan);width:42px;height:42px;border-radius:10px;font-size:20px}
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:110px 8vw 40px}
-.hero h1{font-size:clamp(34px,6vw,68px);line-height:1.05;background:linear-gradient(90deg,var(--cyan),var(--pink));-webkit-background-clip:text;color:transparent}
-.hero p{color:var(--dim);margin:18px 0 28px;max-width:44ch;font-size:20px}
-.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-size:13px;font-weight:800;text-decoration:none;color:var(--bg);background:var(--cyan);box-shadow:0 6px 0 #1a8a95,0 0 24px rgba(79,227,240,.5);transition:transform .1s,box-shadow .1s;margin:0 10px 12px 0}
-.btn:active{transform:translateY(6px);box-shadow:0 0 0 #1a8a95}
-.btn.alt{background:transparent;color:var(--pink);border:2px solid var(--pink);box-shadow:0 0 18px rgba(255,79,216,.35)}
-.scene{width:200px;height:200px;margin:auto;perspective:800px}
-.cube{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:putar 12s linear infinite}
-.cube div{position:absolute;inset:0;border:2px solid var(--cyan);background:rgba(139,92,246,.15);box-shadow:inset 0 0 40px rgba(79,227,240,.4);display:grid;place-items:center;font-family:Orbitron;color:var(--cyan)}
-.f1{transform:translateZ(100px)}.f2{transform:rotateY(180deg) translateZ(100px)}.f3{transform:rotateY(90deg) translateZ(100px)}.f4{transform:rotateY(-90deg) translateZ(100px)}.f5{transform:rotateX(90deg) translateZ(100px)}.f6{transform:rotateX(-90deg) translateZ(100px)}
-@keyframes putar{to{transform:rotateX(360deg) rotateY(360deg)}}
-section{padding:80px 8vw}
-section h2{font-size:clamp(24px,4vw,36px);margin-bottom:10px;color:var(--cyan)}
-.sub{color:var(--dim);margin-bottom:30px;max-width:60ch}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px;perspective:1000px}
-.card{padding:26px;border-radius:18px;background:linear-gradient(145deg,rgba(139,92,246,.18),rgba(79,227,240,.06));border:1px solid rgba(79,227,240,.25);transition:transform .15s ease-out;transform-style:preserve-3d}
-.card h3{font-size:16px;margin-bottom:10px;color:var(--pink);transform:translateZ(30px)}
-.card p{color:var(--dim);transform:translateZ(20px)}
-.ico{font-size:30px;margin-bottom:12px}
-.big{text-align:center;padding:44px 26px}
-.big p{max-width:50ch;margin:0 auto 24px}
-.sos{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px}
-.sos a{display:flex;align-items:center;gap:10px;padding:18px;border-radius:14px;text-decoration:none;color:var(--text);font-weight:600;border:1px solid rgba(79,227,240,.3);background:rgba(255,255,255,.03)}
-.sos a:hover{border-color:var(--pink);color:var(--pink)}
-footer{text-align:center;padding:30px;color:var(--dim);border-top:1px solid rgba(79,227,240,.15)}
-@media(max-width:760px){
-.burger{display:block}
-.links{position:fixed;top:74px;right:0;flex-direction:column;background:rgba(7,11,31,.96);padding:24px;border-left:1px solid var(--cyan);height:calc(100vh - 74px);width:220px;transform:translateX(100%);transition:transform .3s}
-.links.buka{transform:none}
-.hero{grid-template-columns:1fr;text-align:center}.hero p{margin-inline:auto}
-.scene{width:150px;height:150px}
-.f1{transform:translateZ(75px)}.f2{transform:rotateY(180deg) translateZ(75px)}.f3{transform:rotateY(90deg) translateZ(75px)}.f4{transform:rotateY(-90deg) translateZ(75px)}.f5{transform:rotateX(90deg) translateZ(75px)}.f6{transform:rotateX(-90deg) translateZ(75px)}
+body{background:var(--bg);color:var(--t);font:500 15px/1.45 Rajdhani,system-ui,sans-serif;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:50}
+h1,h2,h3,.o{font-family:Orbitron,system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+/* LOADING */
+#ld{position:fixed;inset:0;background:var(--bg);z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .6s,visibility .6s}
+#ld.done{opacity:0;visibility:hidden}
+.ring{width:84px;height:84px;border-radius:50%;border:2px solid transparent;border-top-color:var(--c);border-right-color:var(--k);animation:sp 1s linear infinite;position:relative}
+.ring::after{content:"";position:absolute;inset:10px;border-radius:50%;border:2px solid transparent;border-bottom-color:var(--v);animation:sp .7s linear infinite reverse}
+@keyframes sp{to{transform:rotate(360deg)}}
+.lt{font:800 20px Orbitron,sans-serif;letter-spacing:4px;color:var(--c);text-shadow:0 0 14px var(--c)}
+.lt span{color:var(--k);text-shadow:0 0 14px var(--k)}
+.bar{width:220px;height:4px;background:var(--p);border:1px solid var(--l);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--k));box-shadow:0 0 10px var(--c)}
+.lp{width:220px;display:flex;justify-content:space-between;font:12px Orbitron,sans-serif;color:var(--d)}
+.lp b{color:var(--c)}
+/* GRID LANTAI */
+.fl{position:fixed;inset:auto 0 0;height:45vh;perspective:380px;z-index:-1;pointer-events:none}
+.fl::before{content:"";position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--v) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--v) 1px,transparent 1px) 0 0/40px 40px;transform:rotateX(72deg);opacity:.28;animation:jl 2.5s linear infinite;mask-image:linear-gradient(to top,#000,transparent)}
+@keyframes jl{to{background-position:0 40px,0 0}}
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:rgba(6,10,28,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--l);z-index:20}
+.logo{font:800 15px Orbitron,sans-serif;color:var(--c);display:flex;align-items:center;gap:8px}
+.logo::before{content:"";width:8px;height:8px;background:var(--k);box-shadow:0 0 8px var(--k);transform:rotate(45deg)}
+.mn{display:flex;gap:18px;list-style:none;font-weight:600;font-size:14px}
+.mn a:hover{color:var(--c)}
+.bg{display:none;background:none;border:1px solid var(--c);color:var(--c);width:36px;height:36px;border-radius:8px;font-size:16px}
+/* HERO */
+.hero{min-height:80vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px;padding:76px 6vw 24px}
+.tag{display:inline-block;font:11px Orbitron,sans-serif;color:var(--c);border:1px solid var(--l);padding:4px 10px;border-radius:20px;margin-bottom:12px}
+.tag::before{content:"● ";color:#3BFF9E}
+.hero h1{font-size:clamp(28px,6vw,54px);line-height:1.05;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
+.hero p{color:var(--d);margin:10px 0 16px;max-width:42ch;font-size:16px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips span{font-size:12px;padding:3px 9px;border-radius:6px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.35)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font:800 11px Orbitron,sans-serif;color:var(--bg);background:var(--c);box-shadow:0 4px 0 #1a8a95,0 0 18px rgba(79,227,240,.45);margin:0 8px 8px 0;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 0 0 #1a8a95}
+.btn.k{background:transparent;color:var(--k);border:1.5px solid var(--k);box-shadow:0 0 14px rgba(255,79,216,.3)}
+.sc{width:130px;height:130px;margin:auto;perspective:700px}
+.cb{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:pt 12s linear infinite}
+.cb div{position:absolute;inset:0;border:1.5px solid var(--c);background:rgba(139,92,246,.14);box-shadow:inset 0 0 26px rgba(79,227,240,.4);display:grid;place-items:center;font:800 13px Orbitron,sans-serif;color:var(--c)}
+.cb div:nth-child(1){transform:translateZ(65px)}.cb div:nth-child(2){transform:rotateY(180deg) translateZ(65px)}.cb div:nth-child(3){transform:rotateY(90deg) translateZ(65px)}.cb div:nth-child(4){transform:rotateY(-90deg) translateZ(65px)}.cb div:nth-child(5){transform:rotateX(90deg) translateZ(65px)}.cb div:nth-child(6){transform:rotateX(-90deg) translateZ(65px)}
+@keyframes pt{to{transform:rotateX(360deg) rotateY(360deg)}}
+/* SECTION */
+section{padding:34px 6vw}
+.hd{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.hd small{font:11px Orbitron,sans-serif;color:var(--k)}
+.hd h2{font-size:18px;color:var(--c)}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;perspective:900px}
+.c{position:relative;padding:14px;background:linear-gradient(150deg,rgba(139,92,246,.14),rgba(12,19,48,.9));border:1px solid var(--l);border-radius:10px;transition:transform .15s ease-out,border-color .2s}
+.c::before,.c::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--c)}
+.c::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:10px 0 0}
+.c::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 10px}
+.c:hover{border-color:var(--k)}
+.c i{font-style:normal;font-size:20px}
+.c h3{font-size:12px;margin:6px 0 4px;color:var(--k)}
+.c p{font-size:13px;color:var(--d);line-height:1.35}
+.ft{padding:18px;text-align:center;border:1px solid transparent;background:linear-gradient(var(--p),var(--p)) padding-box,linear-gradient(120deg,var(--c),var(--k),var(--v)) border-box}
+.ft h2{font-size:clamp(17px,4vw,24px);margin:6px 0;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
+.ft p{max-width:48ch;margin:0 auto 12px}
+.ft .chips{justify-content:center}
+.sos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.sos a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:10px;border:1px solid var(--l);background:rgba(255,255,255,.03);font-size:12px;font-weight:600}
+.sos a:hover{border-color:var(--k);color:var(--k)}
+.sos a span{font-size:20px}
+footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--d);border-top:1px solid var(--l)}
+@media(max-width:720px){
+.bg{display:block}
+.mn{position:fixed;top:52px;right:0;flex-direction:column;gap:16px;background:rgba(6,10,28,.97);padding:20px;border-left:1px solid var(--c);height:calc(100vh - 52px);width:190px;transform:translateX(100%);transition:transform .3s}
+.mn.on{transform:none}
+.hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-top:80px}
+.hero p{margin-inline:auto}.chips{justify-content:center}
+.sc{order:-1;width:100px;height:100px}
+.cb div:nth-child(1){transform:translateZ(50px)}.cb div:nth-child(2){transform:rotateY(180deg) translateZ(50px)}.cb div:nth-child(3){transform:rotateY(90deg) translateZ(50px)}.cb div:nth-child(4){transform:rotateY(-90deg) translateZ(50px)}.cb div:nth-child(5){transform:rotateX(90deg) translateZ(50px)}.cb div:nth-child(6){transform:rotateX(-90deg) translateZ(50px)}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
 <body>
-<div class="floor"></div>
+<div id="ld">
+<div class="ring"></div>
+<div class="lt">SALLXINF<span>STUDIO</span></div>
+<div class="bar"><i id="lb"></i></div>
+<div class="lp"><span id="lm">INIT SYSTEM</span><b id="lc">0%</b></div>
+</div>
+<div class="fl"></div>
 <nav>
 <div class="logo">SallxinfStudio</div>
-<button class="burger" id="burger" aria-label="Buka menu">☰</button>
-<ul class="links" id="menu">
+<button class="bg" id="bg" aria-label="Menu">☰</button>
+<ul class="mn" id="mn">
 <li><a href="#home">Home</a></li>
 <li><a href="#proyek">Proyek</a></li>
+<li><a href="#summitkit">Summit Kit</a></li>
 <li><a href="#jasa">Jasa</a></li>
 <li><a href="#komunitas">Komunitas</a></li>
 <li><a href="#kontak">Kontak</a></li>
@@ -71,69 +109,80 @@ footer{text-align:center;padding:30px;color:var(--dim);border-top:1px solid rgba
 </nav>
 <header class="hero" id="home">
 <div>
+<div class="tag">ONLINE · OPEN ORDER</div>
 <h1>SallxinfStudio</h1>
-<p>Developer Roblox dan web. Aku bikin sistem map, panel GUI, efek donasi, sampai website seperti ini, semuanya dari HP.</p>
-<a href="#proyek" class="btn">Lihat proyek</a>
-<a href="#jasa" class="btn alt">Pesan jasa</a>
+<p>Developer Roblox dan web. Bikin sistem map summit, panel GUI, efek donasi, sampai website, semuanya dari HP.</p>
+<div class="chips"><span>Roblox Lua</span><span>UI/UX Mobile</span><span>Map Summit</span><span>Website</span></div>
+<a href="#summitkit" class="btn">🏔️ Summit Kit</a>
+<a href="#kontak" class="btn k">Hubungi</a>
 </div>
-<div class="scene"><div class="cube">
-<div class="f1">SALL</div><div class="f2">LUA</div><div class="f3">WEB</div>
-<div class="f4">UI</div><div class="f5">⚡</div><div class="f6">✦</div>
-</div></div>
+<div class="sc"><div class="cb"><div>SALL</div><div>LUA</div><div>WEB</div><div>UI</div><div>⚡</div><div>✦</div></div></div>
 </header>
 <section id="proyek">
-<h2>Proyek Roblox</h2>
-<p class="sub">Sistem yang aku bangun untuk map summit SALL.</p>
-<div class="grid">
-<div class="card"><div class="ico">🏁</div><h3>Sistem Balap</h3><p>Gate start, checkpoint, dan efek intro balapan antar pemain.</p></div>
-<div class="card"><div class="ico">🛡️</div><h3>Panel Admin</h3><p>Perintah chat, moderasi pemain, dan restart server dengan hitung mundur.</p></div>
-<div class="card"><div class="ico">🐉</div><h3>Efek Donasi</h3><p>Animasi naga emas dan popup pengumuman saat ada yang donasi.</p></div>
-<div class="card"><div class="ico">🎮</div><h3>Panel Pemain</h3><p>Emote, sticker, title, ganti avatar, preset langit, dan shift lock mobile.</p></div>
-<div class="card"><div class="ico">🏆</div><h3>Leaderboard</h3><p>Papan top pemain dengan avatar 3D dan status tiap pemain.</p></div>
+<div class="hd"><small>// 01</small><h2>PROYEK ROBLOX</h2></div>
+<div class="g">
+<div class="c"><i>🏁</i><h3>SISTEM BALAP</h3><p>Gate start, checkpoint, intro balapan.</p></div>
+<div class="c"><i>🛡️</i><h3>PANEL ADMIN</h3><p>Perintah chat, moderasi, restart server.</p></div>
+<div class="c"><i>🐉</i><h3>EFEK DONASI</h3><p>Naga emas dan popup pengumuman.</p></div>
+<div class="c"><i>🎮</i><h3>PANEL PEMAIN</h3><p>Emote, sticker, title, avatar, sky.</p></div>
+<div class="c"><i>🏆</i><h3>LEADERBOARD</h3><p>Top pemain dengan avatar 3D.</p></div>
+<div class="c"><i>📱</i><h3>MOBILE READY</h3><p>Shift lock dan kamera khusus HP.</p></div>
+</div>
+</section>
+<section id="summitkit">
+<div class="hd"><small>// 02</small><h2>PRODUK</h2></div>
+<div class="c ft">
+<i>🏔️</i>
+<h2>SUMMIT KIT INF COMMUNITY</h2>
+<p style="color:var(--d)">Paket sistem siap pakai untuk map summit Roblox. Tinggal pasang, map langsung hidup.</p>
+<div class="chips"><span>Checkpoint</span><span>Leaderboard</span><span>Panel Admin</span><span>Efek Donasi</span><span>Panel Pemain</span></div>
+<a class="btn" href="https://wa.me/6281362616343?text=Halo%20Sall,%20aku%20mau%20order%20SUMMIT%20KIT%20INF%20COMMUNITY">📱 Order WA</a>
+<a class="btn k" href="https://discord.gg/wQuHw93hDw">💬 Order Discord</a>
 </div>
 </section>
 <section id="jasa">
-<h2>Jasa</h2>
-<p class="sub">Butuh sistem untuk map atau website sendiri? Chat aku untuk harga.</p>
-<div class="grid">
-<div class="card"><div class="ico">🧩</div><h3>Skrip GUI Roblox</h3><p>Panel, tombol, menu, dan animasi UI yang rapi di HP dan PC.</p></div>
-<div class="card"><div class="ico">⚙️</div><h3>Sistem Map</h3><p>Checkpoint, leaderboard, data pemain, admin, dan efek donasi.</p></div>
-<div class="card"><div class="ico">🌐</div><h3>Website</h3><p>Website pribadi atau komunitas dengan desain futuristik seperti ini.</p></div>
+<div class="hd"><small>// 03</small><h2>JASA</h2></div>
+<div class="g">
+<div class="c"><i>🧩</i><h3>SKRIP GUI</h3><p>Panel, tombol, menu, animasi UI.</p></div>
+<div class="c"><i>⚙️</i><h3>SISTEM MAP</h3><p>Checkpoint, data pemain, admin.</p></div>
+<div class="c"><i>🌐</i><h3>WEBSITE</h3><p>Web pribadi atau komunitas.</p></div>
 </div>
-<p style="margin-top:28px"><a class="btn" href="https://wa.me/6281362616343">Chat via WhatsApp</a></p>
+<p style="margin-top:12px"><a class="btn" href="https://wa.me/6281362616343">Tanya harga</a></p>
 </section>
 <section id="komunitas">
-<div class="card big">
-<div class="ico">💬</div>
-<h2>Gabung komunitas</h2>
-<p>Ngobrol, main bareng, dapat info update map, dan event terbaru di Discord. Suka sama karyaku? Kamu bisa support lewat Sociabuzz biar aku makin semangat bikin map dan sistem baru.</p>
-<a class="btn alt" href="https://discord.gg/wQuHw93hDw">Gabung Discord</a> <a class="btn" href="https://sociabuzz.com/sall_store">💖 Support / Donasi</a>
+<div class="hd"><small>// 04</small><h2>KOMUNITAS</h2></div>
+<div class="c" style="text-align:center;padding:18px">
+<i>💬</i>
+<p style="margin:6px auto 12px;max-width:44ch">Gabung Discord buat main bareng, info update map, dan event. Suka karyaku? Support lewat Sociabuzz biar makin semangat bikin sistem baru.</p>
+<a class="btn" href="https://discord.gg/wQuHw93hDw">Gabung Discord</a>
+<a class="btn k" href="https://sociabuzz.com/sall_store">💖 Support</a>
 </div>
 </section>
 <section id="kontak">
-<h2>Kontak</h2>
-<p class="sub">Temukan aku di sini.</p>
+<div class="hd"><small>// 05</small><h2>KONTAK</h2></div>
 <div class="sos">
-<a href="https://wa.me/6281362616343">📱 WhatsApp</a>
-<a href="https://discord.gg/wQuHw93hDw">💬 Discord</a>
-<a href="https://www.tiktok.com/@hy_kamu541">🎵 TikTok</a>
-<a href="https://www.youtube.com/@ytsalman0327">▶️ YouTube</a>
-<a href="https://www.roblox.com/id/users/8656609076/profile">🎮 Roblox</a>
-<a href="https://sociabuzz.com/sall_store">💖 Support / Donasi</a>
+<a href="https://wa.me/6281362616343"><span>📱</span>WhatsApp</a>
+<a href="https://discord.gg/wQuHw93hDw"><span>💬</span>Discord</a>
+<a href="https://www.tiktok.com/@hy_kamu541"><span>🎵</span>TikTok</a>
+<a href="https://www.youtube.com/@ytsalman0327"><span>▶️</span>YouTube</a>
+<a href="https://www.roblox.com/id/users/8656609076/profile"><span>🎮</span>Roblox</a>
+<a href="https://sociabuzz.com/sall_store"><span>💖</span>Support</a>
 </div>
 </section>
-<footer>© 2026 SallxinfStudio</footer>
+<footer>© 2026 SALLXINF STUDIO · BUILT IN TERMUX</footer>
 <script>
-const menu=document.getElementById('menu');
-document.getElementById('burger').onclick=()=>menu.classList.toggle('buka');
-menu.querySelectorAll('a').forEach(a=>a.onclick=()=>menu.classList.remove('buka'));
-document.querySelectorAll('.card').forEach(c=>{
-const gerak=(x,y)=>{const r=c.getBoundingClientRect();
-const rx=((y-r.top)/r.height-.5)*-16,ry=((x-r.left)/r.width-.5)*16;
-c.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg) scale(1.02)`};
-c.addEventListener('mousemove',e=>gerak(e.clientX,e.clientY));
-c.addEventListener('touchmove',e=>gerak(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-['mouseleave','touchend'].forEach(ev=>c.addEventListener(ev,()=>c.style.transform=''));
+const ld=document.getElementById('ld'),lb=document.getElementById('lb'),lc=document.getElementById('lc'),lm=document.getElementById('lm');
+const msg=['INIT SYSTEM','LOAD MODULES','SYNC ASSETS','RENDER UI','READY'];
+let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.random()*9+3);lb.style.width=p+'%';lc.textContent=Math.floor(p)+'%';lm.textContent=msg[Math.min(4,Math.floor(p/21))];if(p>=100){clearInterval(t);setTimeout(()=>ld.classList.add('done'),350)}},90);
+setTimeout(()=>ld.classList.add('done'),5000);
+const mn=document.getElementById('mn');
+document.getElementById('bg').onclick=()=>mn.classList.toggle('on');
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('on'));
+document.querySelectorAll('.c').forEach(c=>{
+const g=(x,y)=>{const r=c.getBoundingClientRect();c.style.transform=`rotateX(${((y-r.top)/r.height-.5)*-14}deg) rotateY(${((x-r.left)/r.width-.5)*14}deg)`};
+c.addEventListener('mousemove',e=>g(e.clientX,e.clientY));
+c.addEventListener('touchmove',e=>g(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+['mouseleave','touchend'].forEach(v=>c.addEventListener(v,()=>c.style.transform=''));
 });
 </script>
 </body>

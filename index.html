@@ -5,55 +5,55 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SallxinfStudio</title>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Rajdhani:wght@500;600&display=swap" rel="stylesheet">
+<noscript><style>#ld{display:none}</style></noscript>
 <style>
-:root{--bg:#060A1C;--p:#0C1330;--c:#4FE3F0;--k:#FF4FD8;--v:#8B5CF6;--t:#E6ECFF;--d:#8892C4;--l:rgba(79,227,240,.22)}
+:root{--bg:#060A1C;--p:#0C1330;--c:#4FE3F0;--k:#FF4FD8;--v:#8B5CF6;--t:#E6ECFF;--d:#8892C4;--l:rgba(79,227,240,.22);--g:#3BFF9E}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--t);font:500 15px/1.45 Rajdhani,system-ui,sans-serif;overflow-x:hidden}
 body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px);z-index:50}
-h1,h2,h3,.o{font-family:Orbitron,system-ui,sans-serif}
+h1,h2,h3{font-family:Orbitron,system-ui,sans-serif}
 a{color:inherit;text-decoration:none}
-/* LOADING */
+@keyframes sp{to{transform:rotate(360deg)}}
+@keyframes pl{50%{opacity:.35}}
+@keyframes gw{50%{box-shadow:0 0 26px var(--c),0 0 6px var(--k)}}
 #ld{position:fixed;inset:0;background:var(--bg);z-index:99;display:grid;place-content:center;justify-items:center;gap:14px;transition:opacity .6s,visibility .6s}
 #ld.done{opacity:0;visibility:hidden}
 .ring{width:84px;height:84px;border-radius:50%;border:2px solid transparent;border-top-color:var(--c);border-right-color:var(--k);animation:sp 1s linear infinite;position:relative}
 .ring::after{content:"";position:absolute;inset:10px;border-radius:50%;border:2px solid transparent;border-bottom-color:var(--v);animation:sp .7s linear infinite reverse}
-@keyframes sp{to{transform:rotate(360deg)}}
 .lt{font:800 20px Orbitron,sans-serif;letter-spacing:4px;color:var(--c);text-shadow:0 0 14px var(--c)}
 .lt span{color:var(--k);text-shadow:0 0 14px var(--k)}
-.bar{width:220px;height:4px;background:var(--p);border:1px solid var(--l);overflow:hidden}
+.bar{width:230px;height:4px;background:var(--p);border:1px solid var(--l);overflow:hidden}
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c),var(--k));box-shadow:0 0 10px var(--c)}
-.lp{width:220px;display:flex;justify-content:space-between;font:12px Orbitron,sans-serif;color:var(--d)}
+.lp{width:230px;display:flex;justify-content:space-between;font:12px Orbitron,sans-serif;color:var(--d)}
 .lp b{color:var(--c)}
-/* GRID LANTAI */
+#go{display:none;margin-top:6px;padding:12px 20px;border:1.5px solid var(--c);border-radius:10px;background:rgba(79,227,240,.08);color:var(--c);font:800 12px Orbitron,sans-serif;letter-spacing:2px;cursor:pointer;animation:gw 1.4s infinite}
+#ld.ok #go{display:block}#ld.ok .ring{border-top-color:var(--g)}
 .fl{position:fixed;inset:auto 0 0;height:45vh;perspective:380px;z-index:-1;pointer-events:none}
 .fl::before{content:"";position:absolute;inset:-50% -50% 0;background:linear-gradient(var(--v) 1px,transparent 1px) 0 0/40px 40px,linear-gradient(90deg,var(--v) 1px,transparent 1px) 0 0/40px 40px;transform:rotateX(72deg);opacity:.28;animation:jl 2.5s linear infinite;mask-image:linear-gradient(to top,#000,transparent)}
 @keyframes jl{to{background-position:0 40px,0 0}}
-/* NAV */
 nav{position:fixed;top:0;left:0;right:0;height:52px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;background:rgba(6,10,28,.75);backdrop-filter:blur(10px);border-bottom:1px solid var(--l);z-index:20}
 .logo{font:800 15px Orbitron,sans-serif;color:var(--c);display:flex;align-items:center;gap:8px}
 .logo::before{content:"";width:8px;height:8px;background:var(--k);box-shadow:0 0 8px var(--k);transform:rotate(45deg)}
 .mn{display:flex;gap:18px;list-style:none;font-weight:600;font-size:14px}
 .mn a:hover{color:var(--c)}
 .bg{display:none;background:none;border:1px solid var(--c);color:var(--c);width:36px;height:36px;border-radius:8px;font-size:16px}
-/* HERO */
-.hero{min-height:80vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px;padding:76px 6vw 24px}
+.hero{min-height:78vh;display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:20px;padding:76px 6vw 20px}
 .tag{display:inline-block;font:11px Orbitron,sans-serif;color:var(--c);border:1px solid var(--l);padding:4px 10px;border-radius:20px;margin-bottom:12px}
-.tag::before{content:"● ";color:#3BFF9E}
+.tag::before{content:"● ";color:var(--g)}
 .hero h1{font-size:clamp(28px,6vw,54px);line-height:1.05;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
 .hero p{color:var(--d);margin:10px 0 16px;max-width:42ch;font-size:16px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
 .chips span{font-size:12px;padding:3px 9px;border-radius:6px;background:rgba(139,92,246,.15);border:1px solid rgba(139,92,246,.35)}
 .btn{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:10px;font:800 11px Orbitron,sans-serif;color:var(--bg);background:var(--c);box-shadow:0 4px 0 #1a8a95,0 0 18px rgba(79,227,240,.45);margin:0 8px 8px 0;transition:transform .1s,box-shadow .1s}
 .btn:active{transform:translateY(4px);box-shadow:0 0 0 #1a8a95}
 .btn.k{background:transparent;color:var(--k);border:1.5px solid var(--k);box-shadow:0 0 14px rgba(255,79,216,.3)}
 .sc{width:130px;height:130px;margin:auto;perspective:700px}
-.cb{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:pt 12s linear infinite}
+.cb{width:100%;height:100%;position:relative;transform-style:preserve-3d;animation:pt 12s linear infinite;--z:65px}
 .cb div{position:absolute;inset:0;border:1.5px solid var(--c);background:rgba(139,92,246,.14);box-shadow:inset 0 0 26px rgba(79,227,240,.4);display:grid;place-items:center;font:800 13px Orbitron,sans-serif;color:var(--c)}
-.cb div:nth-child(1){transform:translateZ(65px)}.cb div:nth-child(2){transform:rotateY(180deg) translateZ(65px)}.cb div:nth-child(3){transform:rotateY(90deg) translateZ(65px)}.cb div:nth-child(4){transform:rotateY(-90deg) translateZ(65px)}.cb div:nth-child(5){transform:rotateX(90deg) translateZ(65px)}.cb div:nth-child(6){transform:rotateX(-90deg) translateZ(65px)}
+.cb div:nth-child(1){transform:translateZ(var(--z))}.cb div:nth-child(2){transform:rotateY(180deg) translateZ(var(--z))}.cb div:nth-child(3){transform:rotateY(90deg) translateZ(var(--z))}.cb div:nth-child(4){transform:rotateY(-90deg) translateZ(var(--z))}.cb div:nth-child(5){transform:rotateX(90deg) translateZ(var(--z))}.cb div:nth-child(6){transform:rotateX(-90deg) translateZ(var(--z))}
 @keyframes pt{to{transform:rotateX(360deg) rotateY(360deg)}}
-/* SECTION */
-section{padding:34px 6vw}
+section{padding:30px 6vw}
 .hd{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
 .hd small{font:11px Orbitron,sans-serif;color:var(--k)}
 .hd h2{font-size:18px;color:var(--c)}
@@ -62,28 +62,45 @@ section{padding:34px 6vw}
 .c::before,.c::after{content:"";position:absolute;width:10px;height:10px;border:2px solid var(--c)}
 .c::before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:10px 0 0}
 .c::after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 10px}
-.c:hover{border-color:var(--k)}
 .c i{font-style:normal;font-size:20px}
 .c h3{font-size:12px;margin:6px 0 4px;color:var(--k)}
 .c p{font-size:13px;color:var(--d);line-height:1.35}
-.ft{padding:18px;text-align:center;border:1px solid transparent;background:linear-gradient(var(--p),var(--p)) padding-box,linear-gradient(120deg,var(--c),var(--k),var(--v)) border-box}
-.ft h2{font-size:clamp(17px,4vw,24px);margin:6px 0;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
-.ft p{max-width:48ch;margin:0 auto 12px}
-.ft .chips{justify-content:center}
+.pw{position:relative;border-radius:14px;padding:2px;overflow:hidden}
+.pw::before{content:"";position:absolute;inset:-50%;background:conic-gradient(var(--c),var(--k),var(--v),var(--c));animation:sp 4s linear infinite}
+.pc{position:relative;border-radius:12px;background:var(--p);padding:18px}
+.ph{display:flex;align-items:center;gap:16px;margin-bottom:12px}
+.av{position:relative;flex:none;width:84px;height:84px;border-radius:50%;display:grid;place-items:center;background:#111a3d;font:800 30px Orbitron,sans-serif;color:var(--c)}
+.av::before,.av::after{content:"";position:absolute;border-radius:50%;border:2px solid transparent}
+.av::before{inset:-5px;border-top-color:var(--c);border-left-color:var(--c);animation:sp 3s linear infinite}
+.av::after{inset:-10px;border-bottom-color:var(--k);animation:sp 5s linear infinite reverse}
+.av img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+.bd{display:inline-block;font:800 10px Orbitron,sans-serif;letter-spacing:2px;color:#1a1200;background:linear-gradient(90deg,#FFD84F,#FF9F1C);padding:3px 8px;border-radius:4px;box-shadow:0 0 12px #FFB84F;animation:pl 1.6s infinite}
+.nm{font-size:19px;margin:6px 0 2px;position:relative;color:var(--t);text-shadow:2px 0 var(--k),-2px 0 var(--c);animation:gl 3s infinite}
+@keyframes gl{0%,92%,100%{text-shadow:2px 0 var(--k),-2px 0 var(--c);transform:none}94%{text-shadow:-3px 0 var(--k),3px 0 var(--c);transform:translateX(2px)}96%{transform:translateX(-2px)}}
+.on{font-size:12px;color:var(--g)}
+.on::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--g);margin-right:6px;box-shadow:0 0 8px var(--g);animation:pl 1s infinite}
+.ty{font:600 13px Orbitron,sans-serif;color:var(--c);min-height:20px;margin-bottom:8px}
+.ty::after{content:"_";animation:pl .8s infinite}
+.pd{color:var(--d);font-size:14px;margin-bottom:12px}
+.sv{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:14px}
+.sv span{font-size:13px;padding:7px 9px;border-radius:8px;background:rgba(79,227,240,.06);border:1px solid var(--l)}
+.sv span::before{content:"✔ ";color:var(--g)}
+.ft{text-align:center;border:1px solid transparent;background:linear-gradient(var(--p),var(--p)) padding-box,linear-gradient(120deg,var(--c),var(--k),var(--v)) border-box}
+.ft h2{font-size:clamp(16px,4vw,22px);margin:6px 0;background:linear-gradient(90deg,var(--c),var(--k));-webkit-background-clip:text;color:transparent}
+.ft p{max-width:48ch;margin:0 auto 12px}.ft .chips{justify-content:center}
 .sos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .sos a{display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 6px;border-radius:10px;border:1px solid var(--l);background:rgba(255,255,255,.03);font-size:12px;font-weight:600}
-.sos a:hover{border-color:var(--k);color:var(--k)}
 .sos a span{font-size:20px}
 footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--d);border-top:1px solid var(--l)}
 @media(max-width:720px){
 .bg{display:block}
 .mn{position:fixed;top:52px;right:0;flex-direction:column;gap:16px;background:rgba(6,10,28,.97);padding:20px;border-left:1px solid var(--c);height:calc(100vh - 52px);width:190px;transform:translateX(100%);transition:transform .3s}
-.mn.on{transform:none}
+.mn.op{transform:none}
 .hero{grid-template-columns:1fr;text-align:center;min-height:auto;padding-top:80px}
-.hero p{margin-inline:auto}.chips{justify-content:center}
-.sc{order:-1;width:100px;height:100px}
-.cb div:nth-child(1){transform:translateZ(50px)}.cb div:nth-child(2){transform:rotateY(180deg) translateZ(50px)}.cb div:nth-child(3){transform:rotateY(90deg) translateZ(50px)}.cb div:nth-child(4){transform:rotateY(-90deg) translateZ(50px)}.cb div:nth-child(5){transform:rotateX(90deg) translateZ(50px)}.cb div:nth-child(6){transform:rotateX(-90deg) translateZ(50px)}
+.hero p{margin-inline:auto}.hero .chips{justify-content:center}
+.sc{order:-1;width:100px;height:100px}.cb{--z:50px}
 }
+@media(max-width:420px){.ph{flex-direction:column;text-align:center}.sv{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
 </head>
@@ -93,6 +110,7 @@ footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--
 <div class="lt">SALLXINF<span>STUDIO</span></div>
 <div class="bar"><i id="lb"></i></div>
 <div class="lp"><span id="lm">INIT SYSTEM</span><b id="lc">0%</b></div>
+<button id="go">KONFIGURASI SALL STUDIO</button>
 </div>
 <div class="fl"></div>
 <nav>
@@ -100,9 +118,9 @@ footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--
 <button class="bg" id="bg" aria-label="Menu">☰</button>
 <ul class="mn" id="mn">
 <li><a href="#home">Home</a></li>
+<li><a href="#profil">Profil</a></li>
 <li><a href="#proyek">Proyek</a></li>
 <li><a href="#summitkit">Summit Kit</a></li>
-<li><a href="#jasa">Jasa</a></li>
 <li><a href="#komunitas">Komunitas</a></li>
 <li><a href="#kontak">Kontak</a></li>
 </ul>
@@ -111,15 +129,29 @@ footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--
 <div>
 <div class="tag">ONLINE · OPEN ORDER</div>
 <h1>SallxinfStudio</h1>
-<p>Developer Roblox dan web. Bikin sistem map summit, panel GUI, efek donasi, sampai website, semuanya dari HP.</p>
-<div class="chips"><span>Roblox Lua</span><span>UI/UX Mobile</span><span>Map Summit</span><span>Website</span></div>
-<a href="#summitkit" class="btn">🏔️ Summit Kit</a>
+<p>Skrip Roblox error, lag, atau GUI berantakan? Serahkan ke sini. Dari fix bug sampai sistem map lengkap.</p>
+<div class="chips"><span>Roblox Lua</span><span>Fix Bug</span><span>UI Mobile</span><span>Website</span></div>
+<a href="#profil" class="btn">Lihat profil</a>
 <a href="#kontak" class="btn k">Hubungi</a>
 </div>
 <div class="sc"><div class="cb"><div>SALL</div><div>LUA</div><div>WEB</div><div>UI</div><div>⚡</div><div>✦</div></div></div>
 </header>
+<section id="profil">
+<div class="hd"><small>// 01</small><h2>PROFIL</h2></div>
+<div class="pw"><div class="pc">
+<div class="ph">
+<div class="av">S<img src="profil.jpg" alt="Foto profil" onerror="this.remove()"></div>
+<div><span class="bd">OWNER</span><h3 class="nm">SALLxINFERNAL</h3><div class="on">Online · siap terima order</div></div>
+</div>
+<div class="ty" id="ty"></div>
+<p class="pd">Skripmu error, map nge-lag, atau GUI nggak rapi di HP? Aku bantu beresin sampai jalan mulus. Cocok buat owner map yang mau gamenya makin rame dan pemain betah.</p>
+<div class="sv"><span>Perbaiki skrip bug</span><span>Optimasi lag</span><span>GUI mobile rapi</span><span>Sistem map summit</span><span>Panel admin</span><span>Efek donasi</span></div>
+<a class="btn" href="https://wa.me/6281362616343?text=Halo%20Sall,%20aku%20mau%20pakai%20jasa%20kamu">📱 Chat sekarang</a>
+<a class="btn k" href="https://discord.gg/wQuHw93hDw">💬 Discord</a>
+</div></div>
+</section>
 <section id="proyek">
-<div class="hd"><small>// 01</small><h2>PROYEK ROBLOX</h2></div>
+<div class="hd"><small>// 02</small><h2>PROYEK ROBLOX</h2></div>
 <div class="g">
 <div class="c"><i>🏁</i><h3>SISTEM BALAP</h3><p>Gate start, checkpoint, intro balapan.</p></div>
 <div class="c"><i>🛡️</i><h3>PANEL ADMIN</h3><p>Perintah chat, moderasi, restart server.</p></div>
@@ -130,24 +162,14 @@ footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--
 </div>
 </section>
 <section id="summitkit">
-<div class="hd"><small>// 02</small><h2>PRODUK</h2></div>
+<div class="hd"><small>// 03</small><h2>PRODUK</h2></div>
 <div class="c ft">
-<i>🏔️</i>
-<h2>SUMMIT KIT INF COMMUNITY</h2>
+<i>🏔️</i><h2>SUMMIT KIT INF COMMUNITY</h2>
 <p style="color:var(--d)">Paket sistem siap pakai untuk map summit Roblox. Tinggal pasang, map langsung hidup.</p>
 <div class="chips"><span>Checkpoint</span><span>Leaderboard</span><span>Panel Admin</span><span>Efek Donasi</span><span>Panel Pemain</span></div>
 <a class="btn" href="https://wa.me/6281362616343?text=Halo%20Sall,%20aku%20mau%20order%20SUMMIT%20KIT%20INF%20COMMUNITY">📱 Order WA</a>
 <a class="btn k" href="https://discord.gg/wQuHw93hDw">💬 Order Discord</a>
 </div>
-</section>
-<section id="jasa">
-<div class="hd"><small>// 03</small><h2>JASA</h2></div>
-<div class="g">
-<div class="c"><i>🧩</i><h3>SKRIP GUI</h3><p>Panel, tombol, menu, animasi UI.</p></div>
-<div class="c"><i>⚙️</i><h3>SISTEM MAP</h3><p>Checkpoint, data pemain, admin.</p></div>
-<div class="c"><i>🌐</i><h3>WEBSITE</h3><p>Web pribadi atau komunitas.</p></div>
-</div>
-<p style="margin-top:12px"><a class="btn" href="https://wa.me/6281362616343">Tanya harga</a></p>
 </section>
 <section id="komunitas">
 <div class="hd"><small>// 04</small><h2>KOMUNITAS</h2></div>
@@ -169,21 +191,19 @@ footer{text-align:center;padding:18px;font:11px Orbitron,sans-serif;color:var(--
 <a href="https://sociabuzz.com/sall_store"><span>💖</span>Support</a>
 </div>
 </section>
-<footer>© 2026 SALLXINF STUDIO · BUILT IN TERMUX</footer>
+<footer>© 2026 SALLXINF STUDIO · OWNER SALLxINFERNAL</footer>
 <script>
-const ld=document.getElementById('ld'),lb=document.getElementById('lb'),lc=document.getElementById('lc'),lm=document.getElementById('lm');
-const msg=['INIT SYSTEM','LOAD MODULES','SYNC ASSETS','RENDER UI','READY'];
-let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.random()*9+3);lb.style.width=p+'%';lc.textContent=Math.floor(p)+'%';lm.textContent=msg[Math.min(4,Math.floor(p/21))];if(p>=100){clearInterval(t);setTimeout(()=>ld.classList.add('done'),350)}},90);
-setTimeout(()=>ld.classList.add('done'),5000);
-const mn=document.getElementById('mn');
-document.getElementById('bg').onclick=()=>mn.classList.toggle('on');
-mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('on'));
-document.querySelectorAll('.c').forEach(c=>{
-const g=(x,y)=>{const r=c.getBoundingClientRect();c.style.transform=`rotateX(${((y-r.top)/r.height-.5)*-14}deg) rotateY(${((x-r.left)/r.width-.5)*14}deg)`};
-c.addEventListener('mousemove',e=>g(e.clientX,e.clientY));
-c.addEventListener('touchmove',e=>g(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-['mouseleave','touchend'].forEach(v=>c.addEventListener(v,()=>c.style.transform=''));
-});
+const $=id=>document.getElementById(id),ld=$('ld');
+const msg=['INIT SYSTEM','LOAD MODULES','SYNC ASSETS','RENDER UI','SYSTEM READY'];
+let p=0;const t=setInterval(()=>{p=Math.min(100,p+Math.random()*8+3);$('lb').style.width=p+'%';$('lc').textContent=Math.floor(p)+'%';$('lm').textContent=msg[Math.min(4,Math.floor(p/21))];if(p>=100){clearInterval(t);ld.classList.add('ok')}},90);
+$('go').onclick=()=>ld.classList.add('done');
+const mn=$('mn');$('bg').onclick=()=>mn.classList.toggle('op');
+mn.querySelectorAll('a').forEach(a=>a.onclick=()=>mn.classList.remove('op'));
+const ws=['> Fix skrip error & bug','> Optimasi map biar nggak lag','> Bikin GUI mobile keren','> Sistem map summit lengkap'];
+let wi=0,ci=0,del=false;(function tp(){const w=ws[wi];$('ty').textContent=w.slice(0,ci);if(!del&&ci<w.length)ci++;else if(!del){del=true;return setTimeout(tp,1400)}else if(ci>0)ci--;else{del=false;wi=(wi+1)%ws.length}setTimeout(tp,del?30:60)})();
+document.querySelectorAll('.c').forEach(c=>{const g=(x,y)=>{const r=c.getBoundingClientRect();c.style.transform=`rotateX(${((y-r.top)/r.height-.5)*-14}deg) rotateY(${((x-r.left)/r.width-.5)*14}deg)`};
+c.addEventListener('mousemove',e=>g(e.clientX,e.clientY));c.addEventListener('touchmove',e=>g(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+['mouseleave','touchend'].forEach(v=>c.addEventListener(v,()=>c.style.transform=''))});
 </script>
 </body>
 </html>
